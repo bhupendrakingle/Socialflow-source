@@ -72,7 +72,16 @@ to `main`:
 - `ghcr.io/bhupendrakingle/socialflow:latest`
 - `ghcr.io/bhupendrakingle/socialflow:<commit-sha>` (pin this on the server)
 
-`deploy/docker-compose.yml` is a production compose file (app, Postgres,
+`deploy/install.sh` sets up a server in one command (checks RAM, disk and
+ports, writes `/opt/socialflow` with new secrets, pulls and starts the image,
+adds a nightly backup and prints the HTTPS proxy snippet):
+
+```
+curl -fsSLO https://raw.githubusercontent.com/bhupendrakingle/socialflow-source/main/deploy/install.sh
+sudo bash install.sh <commit-sha>
+```
+
+`deploy/docker-compose.yml` is the production compose file (app, Postgres,
 Redis, Temporal). Put secrets in a `.env` next to it (`JWT_SECRET`,
 `POSTGRES_PASSWORD`, `WORKSPACE_ADMIN_EMAILS` and the social app keys). It
 binds the app to `127.0.0.1:4007`; put an HTTPS reverse proxy in front.
