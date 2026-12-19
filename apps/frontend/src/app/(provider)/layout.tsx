@@ -1,3 +1,4 @@
+import { brandServerSide } from '@gitroom/helpers/utils/brand';
 import { MantineWrapper } from '@gitroom/react/helpers/mantine.wrapper';
 
 export const dynamic = 'force-dynamic';
@@ -15,12 +16,17 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   return (
     <html>
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href={brandServerSide().faviconUrl} />
       </head>
       <body
         className={clsx(jakartaSans.className, 'dark text-primary !bg-primary')}
       >
         <VariableContextComponent
+          brandName={brandServerSide().name}
+          brandTagline={brandServerSide().tagline}
+          brandLogoUrl={brandServerSide().logoUrl}
+          brandFaviconUrl={brandServerSide().faviconUrl}
+          sourceCodeUrl={brandServerSide().sourceCodeUrl}
           language="en"
           storageProvider={
             process.env.STORAGE_PROVIDER! as 'local' | 'cloudflare'

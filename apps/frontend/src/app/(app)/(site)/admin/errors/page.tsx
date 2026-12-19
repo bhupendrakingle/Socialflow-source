@@ -1,10 +1,10 @@
 export const dynamic = 'force-dynamic';
+import { getBrandName } from '@gitroom/helpers/utils/brand';
 import { AdminErrorsComponent } from '@gitroom/frontend/components/admin/admin-errors.component';
 import { Metadata } from 'next';
-import { isGeneralServerSide } from '@gitroom/helpers/utils/is.general.server.side';
 
 export const metadata: Metadata = {
-  title: `${isGeneralServerSide() ? 'Postiz' : 'Gitroom'} Admin Errors`,
+  title: `${getBrandName()} Admin Errors`,
   description: '',
 };
 

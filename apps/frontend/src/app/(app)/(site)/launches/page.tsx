@@ -1,9 +1,9 @@
 export const dynamic = 'force-dynamic';
+import { getBrandName } from '@gitroom/helpers/utils/brand';
 import { LaunchesComponent } from '@gitroom/frontend/components/launches/launches.component';
 import { Metadata } from 'next';
-import { isGeneralServerSide } from '@gitroom/helpers/utils/is.general.server.side';
 export const metadata: Metadata = {
-  title: `${isGeneralServerSide() ? 'Postiz Calendar' : 'Gitroom Launches'}`,
+  title: `${getBrandName()} Calendar`,
   description: '',
 };
 export default async function Index() {

@@ -1,4 +1,5 @@
 export const dynamic = 'force-dynamic';
+import { brandServerSide } from '@gitroom/helpers/utils/brand';
 import '../global.scss';
 import 'react-tooltip/dist/react-tooltip.css';
 import '@copilotkit/react-ui/styles.css';
@@ -13,12 +14,17 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   return (
     <html>
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href={brandServerSide().faviconUrl} />
       </head>
       <body
         className={clsx(jakartaSans.className, 'dark text-primary !bg-primary')}
       >
         <VariableContextComponent
+          brandName={brandServerSide().name}
+          brandTagline={brandServerSide().tagline}
+          brandLogoUrl={brandServerSide().logoUrl}
+          brandFaviconUrl={brandServerSide().faviconUrl}
+          sourceCodeUrl={brandServerSide().sourceCodeUrl}
           language="en"
           storageProvider={
             process.env.STORAGE_PROVIDER! as 'local' | 'cloudflare'

@@ -1,3 +1,4 @@
+import { brandServerSide } from '@gitroom/helpers/utils/brand';
 import { SentryComponent } from '@gitroom/frontend/components/layout/sentry.component';
 
 export const dynamic = 'force-dynamic';
@@ -36,7 +37,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   return (
     <html>
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href={brandServerSide().faviconUrl} />
         {!!process.env.DATAFAST_WEBSITE_ID && (
           <Script
             data-website-id={process.env.DATAFAST_WEBSITE_ID}
@@ -51,6 +52,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         className={clsx(jakartaSans.className, 'dark text-primary !bg-primary')}
       >
         <VariableContextComponent
+          brandName={brandServerSide().name}
+          brandTagline={brandServerSide().tagline}
+          brandLogoUrl={brandServerSide().logoUrl}
+          brandFaviconUrl={brandServerSide().faviconUrl}
+          sourceCodeUrl={brandServerSide().sourceCodeUrl}
           storageProvider={
             process.env.STORAGE_PROVIDER! as 'local' | 'cloudflare'
           }

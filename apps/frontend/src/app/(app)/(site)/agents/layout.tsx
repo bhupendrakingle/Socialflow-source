@@ -1,7 +1,8 @@
+import { getBrandName } from '@gitroom/helpers/utils/brand';
 import { Metadata } from 'next';
 import { Agent } from '@gitroom/frontend/components/agents/agent';
 export const metadata: Metadata = {
-  title: 'Postiz - Agent',
+  title: `${getBrandName()} - Agent`,
   description: 'agents',
 };
 export default async function Layout({

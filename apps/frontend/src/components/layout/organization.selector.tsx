@@ -1,15 +1,20 @@
 'use client';
 
-import React, { FC, useCallback, useMemo } from 'react';
+import React, { FC, useCallback, useMemo, useState } from 'react';
 import { useFetch } from '@gitroom/helpers/utils/custom.fetch';
 import useSWR from 'swr';
 import { useUser } from '@gitroom/frontend/components/layout/user.context';
 import clsx from 'clsx';
+import { useT } from '@gitroom/react/translation/get.transation.service.client';
 export const OrganizationSelector: FC<{ asOpenSelect?: boolean }> = ({
   asOpenSelect,
 }) => {
   const fetch = useFetch();
   const user = useUser();
+  const t = useT();
+  const [newWorkspace, setNewWorkspace] = useState('');
+  const [creating, setCreating] = useState(false);
+  const canCreate = !!user?.canCreateWorkspace;
   const load = useCallback(async () => {
     return await (await fetch('/user/organizations')).json();
   }, []);
@@ -38,7 +43,29 @@ export const OrganizationSelector: FC<{ asOpenSelect?: boolean }> = ({
     },
     []
   );
-  if (isLoading || (!isLoading && data?.length === 1)) {
+  // Transformics: open a new client workspace and switch to it
+  const createWorkspace = useCallback(async () => {
+    const name = newWorkspace.trim();
+    if (!name || creating) {
+      return;
+    }
+    setCreating(true);
+    try {
+      const res = await fetch('/user/organizations', {
+        method: 'POST',
+        body: JSON.stringify({ name }),
+      });
+      if (!res.ok) {
+        setCreating(false);
+        return;
+      }
+      const org = await res.json();
+      await changeOrg(org)();
+    } catch (e) {
+      setCreating(false);
+    }
+  }, [newWorkspace, creating]);
+  if (isLoading || (!isLoading && data?.length === 1 && !canCreate)) {
     return null;
   }
   return (
@@ -46,12 +73,18 @@ export const OrganizationSelector: FC<{ asOpenSelect?: boolean }> = ({
       <div className="hover:text-newTextColor">
         <div className="group text-[12px] relative">
           {asOpenSelect && (
-            <div className="bg-btnPrimary !flex !relative max-w-[500px] mx-auto py-[12px] px-[12px]">Select Organization</div>
+            <div className="bg-btnPrimary !flex !relative max-w-[500px] mx-auto py-[12px] px-[12px]">
+              Select Organization
+            </div>
           )}
           {!asOpenSelect && (
             <div className="flex items-center gap-[6px]">
               <svg
-                className={user?.tier.current === 'FREE' ? 'animate-bounce drop-shadow-glow': ''}
+                className={
+                  user?.tier.current === 'FREE'
+                    ? 'animate-bounce drop-shadow-glow'
+                    : ''
+                }
                 width="24"
                 height="24"
                 viewBox="0 0 26 26"
@@ -64,15 +97,19 @@ export const OrganizationSelector: FC<{ asOpenSelect?: boolean }> = ({
                 />
               </svg>
               {!!current?.name && (
-                <div className="max-w-[240px] truncate mobile:hidden">{current?.name}</div>
+                <div className="max-w-[240px] truncate mobile:hidden">
+                  {current?.name}
+                </div>
               )}
             </div>
           )}
-          {data?.length > 1 && (
+          {(data?.length > 1 || canCreate) && (
             <div
               className={clsx(
                 'hidden py-[12px] px-[12px] group-hover:flex absolute top-[100%] end-0 w-max max-w-[400px] bg-third border-tableBorder border gap-[12px] cursor-pointer flex-col',
-                asOpenSelect ? '!flex !relative max-w-[500px] mx-auto mb-[10px]' : '',
+                asOpenSelect
+                  ? '!flex !relative max-w-[500px] mx-auto mb-[10px]'
+                  : ''
               )}
             >
               {withoutCurrent?.map(
@@ -102,11 +139,40 @@ export const OrganizationSelector: FC<{ asOpenSelect?: boolean }> = ({
                   </div>
                 )
               )}
+              {canCreate && (
+                <form
+                  className="flex gap-[6px] items-center cursor-default"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    createWorkspace();
+                  }}
+                >
+                  <input
+                    value={newWorkspace}
+                    onChange={(e) => setNewWorkspace(e.target.value)}
+                    maxLength={100}
+                    placeholder={t(
+                      'new_client_workspace',
+                      'New client workspace'
+                    )}
+                    className="bg-newBgColorInner border border-tableBorder rounded-[6px] px-[8px] h-[30px] text-[12px] outline-none min-w-[180px]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={creating || !newWorkspace.trim()}
+                    className="bg-btnPrimary text-white rounded-[6px] px-[10px] h-[30px] text-[12px] disabled:opacity-50"
+                  >
+                    {t('create', 'Create')}
+                  </button>
+                </form>
+              )}
             </div>
           )}
         </div>
       </div>
-      {!asOpenSelect && <div className="w-[1px] h-[20px] bg-blockSeparator mobile:hidden" />}
+      {!asOpenSelect && (
+        <div className="w-[1px] h-[20px] bg-blockSeparator mobile:hidden" />
+      )}
     </>
   );
 };

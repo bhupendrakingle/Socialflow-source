@@ -47,6 +47,10 @@ export class OrganizationService {
     return this._organizationRepository.addUserToOrg(userId, id, orgId, role);
   }
 
+  createWorkspaceForUser(userId: string, name: string) {
+    return this._organizationRepository.createWorkspaceForUser(userId, name);
+  }
+
   getOrgById(id: string) {
     return this._organizationRepository.getOrgById(id);
   }

@@ -26,6 +26,8 @@ import { UsersService } from '@gitroom/nestjs-libraries/database/prisma/users/us
 import { UserDetailDto } from '@gitroom/nestjs-libraries/dtos/users/user.details.dto';
 import { EmailNotificationsDto } from '@gitroom/nestjs-libraries/dtos/users/email-notifications.dto';
 import { TimezoneDto } from '@gitroom/nestjs-libraries/dtos/users/timezone.dto';
+import { CreateWorkspaceDto } from '@gitroom/nestjs-libraries/dtos/users/create.workspace.dto';
+import { canCreateWorkspaces } from '@gitroom/helpers/utils/workspaces';
 import { ReviewAskDto } from '@gitroom/nestjs-libraries/dtos/users/review-ask.dto';
 import { DeletionLinkDto } from '@gitroom/nestjs-libraries/dtos/users/deletion-link.dto';
 import { HttpForbiddenException } from '@gitroom/nestjs-libraries/services/exception.filter';
@@ -116,6 +118,7 @@ export class UsersController {
       // @ts-ignore
       isLifetime: !!organization?.subscription?.isLifetime,
       admin: !!user.isSuperAdmin,
+      canCreateWorkspace: canCreateWorkspaces(user),
       impersonate: !!impersonate,
       isTrailing: !process.env.STRIPE_PUBLISHABLE_KEY
         ? false
@@ -321,6 +324,19 @@ export class UsersController {
         users: p.users,
         subscription: p.subscription,
       }));
+  }
+
+  // Transformics: create a workspace for a client (see TRANSFORMICS.md)
+  @Post('/organizations')
+  async createWorkspace(
+    @GetUserFromRequest() user: User,
+    @Body() body: CreateWorkspaceDto
+  ) {
+    if (!canCreateWorkspaces(user)) {
+      throw new HttpForbiddenException();
+    }
+
+    return this._orgService.createWorkspaceForUser(user.id, body.name.trim());
   }
 
   @Post('/change-org')

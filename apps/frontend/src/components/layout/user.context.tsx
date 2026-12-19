@@ -20,6 +20,7 @@ export const UserContext = createContext<
       allowTrial: boolean;
       isTrailing: boolean;
       streakSince: string | null;
+      canCreateWorkspace?: boolean;
     })
 >(undefined);
 export const ContextWrapper: FC<{

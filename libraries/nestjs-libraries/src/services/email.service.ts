@@ -1,3 +1,4 @@
+import { applyBrand } from '@gitroom/helpers/utils/brand';
 import { Injectable } from '@nestjs/common';
 import { EmailInterface } from '@gitroom/nestjs-libraries/emails/email.interface';
 import { ResendProvider } from '@gitroom/nestjs-libraries/emails/resend.provider';
@@ -64,6 +65,9 @@ export class EmailService {
     html: string,
     replyTo?: string
   ) {
+    // White-label: emails say the configured brand name instead of Postiz.
+    subject = applyBrand(subject);
+    html = applyBrand(html);
     if (to.indexOf('@') === -1) {
       return;
     }

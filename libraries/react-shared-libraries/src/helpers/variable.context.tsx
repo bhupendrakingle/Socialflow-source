@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, FC, ReactNode, useContext, useEffect } from 'react';
+import { setBrandName } from '@gitroom/helpers/utils/brand';
 interface VariableContextInterface {
   stripeClient: string;
   billingEnabled: boolean;
@@ -39,6 +40,11 @@ interface VariableContextInterface {
   googleAdsId?: string;
   googleAdsTrialTracking?: string;
   recaptchaSiteKey?: string;
+  brandName: string;
+  brandTagline: string;
+  brandLogoUrl: string;
+  brandFaviconUrl: string;
+  sourceCodeUrl: string;
 }
 const VariableContext = createContext({
   stripeClient: '',
@@ -77,6 +83,11 @@ const VariableContext = createContext({
   sentryDsn: '',
   extensionId: '',
   recaptchaSiteKey: '',
+  brandName: '',
+  brandTagline: '',
+  brandLogoUrl: '',
+  brandFaviconUrl: '',
+  sourceCodeUrl: '',
 } as VariableContextInterface);
 export const VariableContextComponent: FC<
   VariableContextInterface & {
@@ -84,6 +95,8 @@ export const VariableContextComponent: FC<
   }
 > = (props) => {
   const { children, ...otherProps } = props;
+  // Set before the children render, so their translations use the brand.
+  setBrandName(otherProps.brandName);
   useEffect(() => {
     if (typeof window !== 'undefined') {
       // @ts-ignore
