@@ -8,6 +8,9 @@
 export const DEFAULT_BRAND_NAME = 'SocialFlow';
 export const DEFAULT_BRAND_TAGLINE = 'by Transformics';
 export const DEFAULT_BRAND_ICON = '/socialflow-icon.svg';
+// Transformics logo shown with the default tagline (white text for dark UI)
+export const TRANSFORMICS_LOGO = '/transformics-logo.png';
+export const TRANSFORMICS_LOGO_WHITE = '/transformics-logo-white.png';
 export const DEFAULT_SOURCE_CODE_URL =
   'https://github.com/bhupendrakingle/socialflow-source';
 

@@ -3,6 +3,7 @@ import { getT } from '@gitroom/react/translation/get.translation.service.backend
 export const dynamic = 'force-dynamic';
 import { ReactNode } from 'react';
 import loadDynamic from 'next/dynamic';
+import { TRANSFORMICS_LOGO } from '@gitroom/helpers/utils/brand';
 import { SourceCodeLink } from '@gitroom/frontend/components/auth/source.code.link';
 import { AttributionComponent } from '@gitroom/frontend/components/auth/attribution.component';
 import { LogoTextComponent } from '@gitroom/frontend/components/ui/logo-text.component';
@@ -44,6 +45,17 @@ export default async function AuthLayout({
               )}
             </div>
           </div>
+          {!process.env.BRAND_NAME && (
+            <div className="mt-[48px] bg-white rounded-[12px] px-[20px] py-[12px] flex items-center gap-[12px] text-[14px] text-[#0B2A55]">
+              {t('a_product_of', 'A product of')}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={TRANSFORMICS_LOGO}
+                alt="Transformics Marketing"
+                className="h-[24px] w-auto"
+              />
+            </div>
+          )}
         </div>
       </div>
     </MantineWrapper>

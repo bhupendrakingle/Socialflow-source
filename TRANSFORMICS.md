@@ -26,7 +26,7 @@ AGPL-3.0. The original copyright and licence notices are kept unchanged (see
 | Variable            | What it changes                                         | Default                         |
 |---------------------|---------------------------------------------------------|---------------------------------|
 | `BRAND_NAME`        | Product name in tab titles, logo, emails, all UI text   | `SocialFlow`                    |
-| `BRAND_TAGLINE`     | Line under the name on the login page                   | `by Transformics` (SocialFlow only) |
+| `BRAND_TAGLINE`     | Line under the name on the login page                   | `by Transformics`, shown with the Transformics logo (SocialFlow only) |
 | `BRAND_LOGO_URL`    | Logo on the login page and sidebar (replaces icon+name) | bundled SocialFlow icon + name  |
 | `BRAND_FAVICON_URL` | Browser tab icon                                        | `/socialflow-icon.svg`          |
 | `SOURCE_CODE_URL`   | "Source code" link on the login page (AGPL)             | public socialflow-source repo   |
