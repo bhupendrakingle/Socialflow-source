@@ -35,10 +35,12 @@ export class AuthService {
     return isDisposableEmailDomain(domain) || !!isFakeDomain(domain);
   }
 
-  async canRegister(provider: string) {
+  async canRegister(provider: string, invited = false) {
     if (
       process.env.DISABLE_REGISTRATION !== 'true' ||
-      provider === Provider.GENERIC
+      provider === Provider.GENERIC ||
+      // Transformics: people invited to a workspace can still sign up
+      invited
     ) {
       return true;
     }
@@ -73,7 +75,12 @@ export class AuthService {
           throw new Error('Email already exists');
         }
 
-        if (!(await this.canRegister(provider))) {
+        if (
+          !(await this.canRegister(
+            provider,
+            !!addToOrg && typeof addToOrg !== 'boolean'
+          ))
+        ) {
           throw new Error('Registration is disabled');
         }
 

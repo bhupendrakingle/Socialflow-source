@@ -42,9 +42,15 @@ export class AuthController {
   ) {}
 
   @Get('/can-register')
-  async canRegister() {
+  async canRegister(@Query('org') org?: string) {
+    // Transformics: an invite link lets the invited person sign up even
+    // when public registration is disabled
+    const invite = org ? this._authService.getOrgFromCookie(org) : false;
     return {
-      register: await this._authService.canRegister(Provider.LOCAL as string),
+      register: await this._authService.canRegister(
+        Provider.LOCAL as string,
+        !!invite && typeof invite !== 'boolean'
+      ),
     };
   }
 

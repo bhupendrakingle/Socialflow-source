@@ -60,6 +60,9 @@ between workspaces.
   Postiz feature) to filter the calendar, e.g. a client with several brands.
 
 Keep `DISABLE_REGISTRATION=true` in production so only invited people join.
+The very first sign-up on an empty install is always allowed (that becomes the
+Transformics owner), and anyone opening a valid team invite link can still
+sign up while registration is closed.
 
 ## Image and deployment
 

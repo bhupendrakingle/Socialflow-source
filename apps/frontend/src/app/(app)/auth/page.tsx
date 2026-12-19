@@ -1,5 +1,6 @@
 import { getBrandName } from '@gitroom/helpers/utils/brand';
 import { internalFetch } from '@gitroom/helpers/utils/internal.fetch';
+import { cookies } from 'next/headers';
 export const dynamic = 'force-dynamic';
 import { Register } from '@gitroom/frontend/components/auth/register';
 import { Metadata } from 'next';
@@ -13,8 +14,15 @@ export const metadata: Metadata = {
 export default async function Auth(params: {searchParams: Promise<{provider: string}>}) {
   const t = await getT();
   if (process.env.DISABLE_REGISTRATION === 'true') {
+    // Transformics: pass the invite (org cookie) so invited people can sign up
+    const invite = (await cookies()).get('org')?.value;
     const canRegister = (
-      await (await internalFetch('/auth/can-register')).json()
+      await (
+        await internalFetch(
+          '/auth/can-register' +
+            (invite ? `?org=${encodeURIComponent(invite)}` : '')
+        )
+      ).json()
     ).register;
     if (!canRegister && !(await params?.searchParams)?.provider) {
       return (
